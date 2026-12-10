@@ -1,0 +1,73 @@
+# Bot PR ready: tags the reviewer on bots' pull requests once their checks are
+# green.
+#
+# Bots open pull requests here and stop: Dependabot, and the caura-release App
+# (release-please's release pull requests). Nothing tells the reviewer when one
+# has turned green. scripts/bot_pr_ready.py comments once on each open pull
+# request a GitHub App opened from a branch here, when its head commit is
+# green, mentioning REVIEWER: to approve it, or to decide what it asks. It
+# never approves, marks a draft ready or merges. The daily Bot PR digest
+# (bot-pr-digest.yml in caura-enterprise) does not read this repository.
+#
+# The workflow and the script are a copy of caura-ops's, which is a copy of
+# caura-enterprise's. The script is the same below its docstring in every
+# copy: change all of them or none. Its tests are not copied here: the only
+# pytest run here is packages/python's own suite, and caura-ops runs the tests
+# against the same script. The script is in scripts/, not .github/scripts/,
+# which holds only the review scripts ported from caura (see
+# claude_code_review.yml) and which ruff.toml excludes; ruff checks scripts/.
+#
+# When: every hour, so a tag comes at most about an hour after a pull request
+# turns green. It runs on a schedule only, not on workflow_run: CI runs on pull
+# requests, so triggering on it would let any pull request start a job that
+# holds this repository's token with pull-requests: write. It runs main's copy
+# of the script and checks out nothing from any pull request.
+name: Bot PR ready
+
+on:
+  schedule:
+    - cron: "37 * * * *" # hourly, off the top of the hour
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List what it would post, and post nothing"
+        type: boolean
+        default: true
+
+# Serialise, so two runs never both find a pull request untagged.
+concurrency:
+  group: bot-pr-ready
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  tag:
+    name: Tag the reviewer on green bot pull requests
+    if: github.repository == 'caura-ai/caura-rail'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # the script, from main
+      checks: read # check runs on each head commit
+      statuses: read # commit statuses on each head commit
+      pull-requests: write # list the pull requests and comment on them
+    env:
+      REVIEWER: erni-a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts/bot_pr_ready.py
+          sparse-checkout-cone-mode: false
+
+      - name: Tag green pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--repo "${GITHUB_REPOSITORY}" --reviewer "${REVIEWER}")
+          if [ "${DRY_RUN}" = "true" ]; then args+=(--dry-run); fi
+          python3 scripts/bot_pr_ready.py "${args[@]}"
