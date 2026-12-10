@@ -6,6 +6,14 @@ written by [release-please](https://github.com/googleapis/release-please) from t
 [Conventional Commits](https://www.conventionalcommits.org/) that landed on main;
 their wording can be edited in the release pull request before it merges.
 
+## [1.2.5](https://github.com/caura-ai/caura-rail/compare/v1.2.4...v1.2.5) (2026-12-10)
+
+
+### Dependencies
+
+* bump the github-actions group across 1 directory with 4 updates ([1eb6e65](https://github.com/caura-ai/caura-rail/commit/1eb6e6515fae06c3c5f93b0abb769bb7f1c56b6e))
+* bump the npm-dev-minor-patch group across 1 directory with 3 updates ([a424809](https://github.com/caura-ai/caura-rail/commit/a4248092ea6507fbe3583649e2391ef81b66d8fe))
+
 ## [1.2.4](https://github.com/caura-ai/caura-rail/compare/v1.2.3...v1.2.4) (2026-11-18)
 
 
