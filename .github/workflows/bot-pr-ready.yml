@@ -5,9 +5,10 @@
 # (release-please's release pull requests). Nothing tells the reviewer when one
 # has turned green. scripts/bot_pr_ready.py comments once on each open pull
 # request a GitHub App opened from a branch here, when its head commit is
-# green, mentioning REVIEWER: to approve it, or to decide what it asks. It
-# never approves, marks a draft ready or merges. The daily Bot PR digest
-# (bot-pr-digest.yml in caura-enterprise) does not read this repository.
+# green, mentioning REVIEWER: to approve it (or to merge it, if it is already
+# approved at that commit), or to decide what it asks. It never approves, marks
+# a draft ready or merges. The daily Bot PR digest (bot-pr-digest.yml in
+# caura-enterprise) does not read this repository.
 #
 # The workflow and the script are a copy of caura-ops's, which is a copy of
 # caura-enterprise's. The script is the same below its docstring in every
