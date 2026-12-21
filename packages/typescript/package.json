@@ -65,9 +65,9 @@
   },
   "devDependencies": {
     "@opentelemetry/api": "~1.10.0",
-    "@opentelemetry/context-async-hooks": "^3.1.2",
-    "@opentelemetry/core": "^3.1.2",
-    "@opentelemetry/sdk-trace-base": "^2.12.1",
+    "@opentelemetry/context-async-hooks": "^3.2.0",
+    "@opentelemetry/core": "^3.2.0",
+    "@opentelemetry/sdk-trace-base": "^2.12.2",
     "@types/node": "^26.6.12",
     "typescript": "^5.9.3"
   }
